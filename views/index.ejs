@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur de Coût - Charpente Bois</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1>📊 Estimez le coût de votre charpente bois avec notre simulateur booster par l'IA</h1>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+                <div class="step active">1</div>
+                <div class="step">2</div>
+                <div class="step">3</div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="form-container">
+                <div id="mainContent">
+                    <form id="estimateForm">
+                        <div class="step-content" id="step1">
+                            <h2>Quel type de bois souhaitez-vous utiliser ?</h2>
+                            <div class="wood-options">
+                                <div class="wood-card" data-price="50">
+                                    <div class="tree-icon">🌲</div>
+                                    <h3>Sapin</h3>
+                                    <div class="price-tag">50€/m²</div>
+                                    <input type="radio" name="woodType" value="sapin">
+                                </div>
+                                <div class="wood-card" data-price="55">
+                                    <div class="tree-icon">🌲</div>
+                                    <h3>Pin</h3>
+                                    <div class="price-tag">55€/m²</div>
+                                    <input type="radio" name="woodType" value="pin">
+                                </div>
+                                <div class="wood-card" data-price="100">
+                                    <div class="tree-icon">🌲</div>
+                                    <h3>Chêne</h3>
+                                    <div class="price-tag">100€/m²</div>
+                                    <input type="radio" name="woodType" value="chene">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-content hidden" id="step2">
+                            <h2>Quelle est la surface totale à couvrir ?</h2>
+                            <div class="input-group">
+                                <input type="number" id="surface" min="1" required>
+                                <label for="surface">m²</label>
+                            </div>
+                        </div>
+
+                        <div class="step-content hidden" id="step3">
+                            <h2>Souhaitez-vous inclure l'installation ?</h2>
+                            <div class="installation-options">
+                                <div class="install-card">
+                                    <img src="/images/worker.svg" alt="Installation">
+                                    <h3>Avec pose</h3>
+                                    <div class="price-tag">+70€/m²</div>
+                                    <input type="radio" name="installation" value="true">
+                                </div>
+                                <div class="install-card">
+                                    <img src="/images/tools.svg" alt="Sans installation">
+                                    <h3>Sans pose</h3>
+                                    <div class="price-tag">0€</div>
+                                    <input type="radio" name="installation" value="false">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" id="prevBtn" class="hidden">Précédent</button>
+                            <button type="button" id="nextBtn">Suivant</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="result" class="hidden">
+                    <h2>Estimation du coût total</h2>
+                    <div class="result-details">
+                        <p>Type de bois: <span id="woodType"></span></p>
+                        <p>Surface: <span id="surface-result"></span> m²</p>
+                        <p>Installation: <span id="installation"></span></p>
+                    </div>
+                    <div class="total-price" id="totalPrice"></div>
+                    <button type="button" id="newEstimation">Nouvelle estimation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+</body>
+</html>

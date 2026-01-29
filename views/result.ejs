@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat - Simulateur de Coût</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1>Résultat de votre estimation</h1>
+        </div>
+        <div class="right-panel">
+            <div class="form-container">
+                <div id="result">
+                    <h2>Estimation du coût total</h2>
+                    <div class="result-details">
+                        <p>Type de bois: <span id="woodType"></span></p>
+                        <p>Surface: <span id="surface"></span> m²</p>
+                        <p>Installation: <span id="installation"></span></p>
+                    </div>
+                    <div class="total-price" id="totalPrice"></div>
+                    <button type="button" onclick="window.location.href='/'">Nouvelle estimation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/result.js"></script>
+</body>
+</html>
